@@ -1,0 +1,188 @@
+:root {
+    --bg-dark-viewport: #ffff; /* Fondo oscuro exterior de la página */
+    --border-gold: #b38f4f;       /* Tono dorado de los bordes */
+    --font-historic: 'Alegreya SC', serif;
+}
+
+body {
+    font-family: var(--font-historic);
+    background-color: var(--bg-dark-viewport);
+    margin: 0;
+    padding: 20px 0 0 0; /* Quitamos padding lateral del body para el banner infinito */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título de la Web */
+.title {
+    text-align: center;
+    font-size: 2.6rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #e3d5b8;
+    margin-bottom: 35px;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Cuadrícula organizada */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 600px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* Estructura de la Tarjeta */
+.tarjeta-jugador {
+    display: flex;
+    width: 100%;
+    height: 210px;
+    border: 3px solid var(--border-gold);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* Bloque Izquierdo (Contenedor pergamino claro de la foto) */
+.bloque-foto {
+    flex: 1;
+    background: radial-gradient(circle, #f4ecd8 0%, #e3d5b8 100%);
+    border-right: 3px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Filete decorativo interno en el recuadro de la foto */
+.bloque-foto::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; bottom: 6px; right: 6px;
+    border: 1px solid rgba(179, 143, 79, 0.4);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Ajuste absoluto para evitar deformaciones en las fotos */
+.player-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    z-index: 1;
+}
+
+/* Bloque Derecho (Texto con degradado oro/bronce) */
+.bloque-info {
+    flex: 1.6;
+    background: linear-gradient(135deg, #d4b375 0%, #a67c3b 100%);
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #121212;
+}
+
+/* Elementos de cabecera internos */
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.player-name {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.flag {
+    width: 38px;
+    height: auto;
+    border: 1px solid rgba(0,0,0,0.25);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.player-age {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 4px 0 8px 0;
+    opacity: 0.85;
+}
+
+.player-desc {
+    font-size: 0.88rem;
+    margin: 0;
+    text-align: justify;
+    line-height: 1.35;
+    font-weight: 400;
+}
+
+/* Nota al Pie Épica de Extremo a Extremo */
+.footer-note {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #11141a;
+    
+    background: linear-gradient(to right, #cfb078 0%, #fcedc5 25%, #fff5d9 50%, #fcedc5 75%, #cfb078 100%);
+    
+    border-top: 4px double #8a6525;
+    border-bottom: 4px double #8a6525;
+    border-left: none;
+    border-right: none;
+    
+    padding: 30px 40px;
+    width: 100vw; /* Forzamos el ancho de viewport completo */
+    box-sizing: border-box;
+    
+    box-shadow: 
+        0 -10px 30px rgba(0, 0, 0, 0.6), 
+        0 10px 30px rgba(0, 0, 0, 0.6),
+        inset 0 0 25px rgba(138, 101, 37, 0.35);
+        
+    margin-top: 60px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+/* Destello sutil detrás del pergamino largo */
+.footer-note::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(212, 179, 117, 0.12) 0%, transparent 80%);
+    z-index: -1;
+    pointer-events: none;
+}
